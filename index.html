@@ -30,6 +30,16 @@
         }
         return arr;
       }
+      const createCard = (componentName) => {
+        const element = document.createElement(componentName);
+        element.setAttribute("header", "Advanced Card");
+        element.setAttribute("sub-header", "Advanced sub-header");
+        const body = document.createElement("p");
+        body.textContent = "Card body content";
+        element.append(body);
+        document.body.append(element);
+      };
+
       const createPanel = (componentName) => {
         const element = document.createElement(componentName);
         element.setAttribute("data-toggleable", "");
@@ -63,7 +73,9 @@
       const onLoad = (evt) => {
         const componentName = evt.target.dataset.name;
         console.log("Component loaded:", componentName);
-        if (componentName === "my-panel") {
+        if (componentName === "my-card") {
+          createCard(componentName);
+        } else if (componentName === "my-panel") {
           createPanel(componentName);
         } else if (componentName === "my-select") {
           createSelect(componentName);
@@ -74,7 +86,7 @@
         console.error("Error loading component:", err);
       };
 
-      const components = ["my-panel", "my-select"];
+      const components = ["my-card", "my-panel", "my-select"];
 
       components.forEach((component) => {
         const script = document.createElement("script");
